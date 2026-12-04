@@ -57,5 +57,5 @@ config["external_kernels"] = {
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 
-./scripts/get-cache.sh
+bash scripts/get-cache.sh
 lake comparator --config "$config"
