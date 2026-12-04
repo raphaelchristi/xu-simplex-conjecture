@@ -1,0 +1,44 @@
+name = "xuSimplex"
+version = "1.0.0"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "XuReduction"
+
+[[lean_lib]]
+name = "XuSimplified"
+
+[[lean_lib]]
+name = "XuCoefficients"
+
+[[lean_lib]]
+name = "XuFaces"
+
+[[lean_lib]]
+name = "XuOriginal"
+
+[[lean_lib]]
+name = "XuExtrema"
+
+[[lean_lib]]
+name = "XuLarge"
+
+[[lean_lib]]
+name = "XuWeights"
+
+[[lean_lib]]
+name = "XuUniversal"
+
+[[lean_lib]]
+name = "XuDefinition"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

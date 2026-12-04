@@ -1,0 +1,18 @@
+A sharp uniform bound for Xu's simplex polynomials
+Prepared by Raphael Valdetaro with the AI assistance described in README.md.
+
+XuCoefficients.lean adapts the finite-difference cancellation argument for
+OEIS A210627 from caa1982, open-math-agents, proof revision
+81378fdc2a72ea5b3f9a6823f0a4beb66267cf0a (Apache License 2.0).
+https://github.com/lefttosolve2/open-math-agents/pull/23520
+The statements, indexing, imports, and proof terms have been adapted here.
+
+The source and metadata validation scripts and the comparator runner in scripts/
+are from PalomarTemplate,
+revision 2891de4c48955af824969a263d31b25e7a9a1406, Apache License 2.0.
+https://github.com/PalomarRegistry/PalomarTemplate
+The comparator runner fetches only the Mathlib modules imported by this project.
+The CI configuration and comparator configuration are adapted from that template.
+
+The statement and polynomial recurrence are due to Yuan Xu (2004).
+Mathlib and Lean remain separate dependencies with their respective notices.

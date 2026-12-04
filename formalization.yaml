@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "A sharp uniform bound for Xu's simplex polynomials"
+  description: "The normalized polynomial of Xu's Definition 4.1 has uniform norm one on the closed standard simplex in every dimension at least six."
+  authors: ["Raphael Valdetaro"]
+  responsible_maintainers: ["Raphael Valdetaro"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CA, math.NA]
+  msc2020: [41A10, 41A50]
+sources:
+  - title: "A sharp uniform bound for Xu's simplex polynomials"
+    type: original-proof
+    relationship: other
+    location: paper/manuscript.pdf
+  - title: "On Polynomials of Least Deviation from Zero in Several Variables"
+    authors: ["Yuan Xu"]
+    id: "doi:10.1080/10586458.2004.10504525"
+    type: article
+    relationship: background
+    location: "https://doi.org/10.1080/10586458.2004.10504525"
+    note: "Source of Definition 4.1 and Conjecture 4.4."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/23520"
+    relationship: adapts
+    note: "The finite-difference coefficient identity in XuCoefficients follows caa1982's proof of OEIS A210627."
+status:
+  scope: "All integer dimensions d >= 6 and all points of the closed positive simplex. Includes attainment of the bound. The other approximation results in Xu's article are outside the formalized statement."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT (discovery model unrecorded)", "OpenAI Codex (GPT-6, publication preparation)"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "Interactive mathematical exploration, exact arithmetic, Lean 4 and Mathlib."
+      cost: {wall_time: "not tracked", spend_usd: "not tracked", hardware: "local macOS machine and hosted AI services"}
+      prompting_notes: "The human requested a proof for all dimensions, stressing the reduction to equal positive coordinates and the unbounded support case."
+  spend_usd: "not tracked"
+  notes: "AI contributed to the argument, proof scripts, debugging, and manuscript. The human directed the investigation and requested the audits."
+fidelity:
+  divergences: "The pointwise formulation expands the uniform norm on the same closed simplex. The degree is encoded by an offset of three. No additional mathematical hypotheses."
+review:
+  status: self-assessed
+  reviewers: []
+  notes: "Statement cross-checked with Xu's journal article. External mathematical review and Palomar assessment are pending."
+alignment:
+  namespace: XuSimplex
+  statements:
+    - source: "Xu (2004), Conjecture 4.4, uniform inequality"
+      lean: XuSimplex.uniform_bound
+      module: Solution
+      status: proved
+      note: "Contains the explicit recursively normalized polynomial, coordinatewise nonnegativity and total mass at most one."
+    - source: "Sharpness by Definition 4.1"
+      lean: XuDefinition.maximum_one
+      module: XuDefinition
+      status: proved
+      note: "The absolute value has maximum exactly one."
+acknowledgements: "Yuan Xu for the problem, caa1982 for the coefficient identity, and the Lean, Mathlib and Palomar contributors."

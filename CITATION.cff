@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this software and its accompanying manuscript when using this formal proof."
+title: "A sharp uniform bound for Xu's simplex polynomials"
+type: software
+authors:
+  - given-names: Raphael
+    family-names: Valdetaro
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/raphaelchristi/xu-simplex-conjecture"
+keywords:
+  - multivariate approximation
+  - elementary symmetric polynomials
+  - Lean 4
+  - formal verification

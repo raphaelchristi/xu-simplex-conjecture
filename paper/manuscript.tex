@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\Delta_d}
+\DeclareMathOperator{\supp}{supp}
+\title{A sharp uniform bound for Xu's simplex polynomials}
+\author{Raphael Valdetaro}
+\date{December 4, 2026 \enspace$\cdot$\enspace Manuscript for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the inequality in Conjecture 4.4 of Yuan Xu (2004). In every dimension
+$d\ge6$, the polynomial defined by Xu's barycentric recurrence has uniform norm
+one on the closed standard simplex. A two-coordinate identity reduces the
+extremal problem to points whose positive coordinates are equal. At such
+points the alternating part of the polynomial is a signed sum of nonnegative
+weights of total mass one. Five odd terms give a bound uniform in every support
+size at least twelve. Exact Bernstein certificates cover the smaller supports.
+The accompanying Lean~4 development proves the pointwise inequality directly
+for Xu's recurrence, as well as attainment of the bound.
+\end{abstract}
+
+\section{The normalized polynomial}
+Write $\dd=\{x\in\R^d:x_i\ge0,\ \sum_i x_i\le1\}$ and
+$b_k=(1/k,\ldots,1/k)\in\R^k$. Let $e_j$ be the elementary symmetric
+polynomial of degree $j$, with $e_0=1$ and $e_j=0$ above the ambient
+dimension. On any number of variables, Xu's Definition~4.1 \cite{xu} reads
+\begin{align*}
+ T_3 &=72e_3-4e_1+4e_1^2-8e_2+1,\\
+ r_k&=k^k\bigl(T_{k-1}(b_k)+1\bigr),&
+ T_k&=r_ke_k-T_{k-1}\qquad(k\ge4).
+\end{align*}
+In particular $T_k(b_k)=1$. Xu related the uniform bound for $T_d$ to best
+uniform approximation of a product monomial by lower-degree polynomials. The
+remaining inequality was stated explicitly for $d\ge6$.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\ge6$ and every $x\in\dd$, $|T_d(x)|\le1$.
+Consequently $\max_{x\in\dd}|T_d(x)|=1$.
+\end{theorem}
+
+We use a signed polynomial whose coefficients are
+\[
+ R_j=j\sum_{q=0}^{j}\binom jq q^{j-1}\quad(j\ge1),\qquad 0^0=1.
+\]
+Set $Q_k=1+\sum_{j=1}^k(-1)^jR_je_j$ and $D(s)=2(1-s)(1-2s)$.
+We first construct the bound for $Q_d-D(e_1)$, then recover the original
+normalization. This order permits a direct check of the coefficient
+identification at each barycentre.
+
+\section{An extremum on each mass slice}
+The following reduction is a simplex case of the classical extremum principle
+for elementary symmetric functions \cite{extrema}. We give the two-coordinate
+argument used in this proof. Fix $s\in[0,1]$. Any symmetric polynomial affine in each variable separately
+has, on the slice $\sum_i x_i=s$, a maximum at a point whose positive
+coordinates are all equal. The same holds for the minimum.
+Indeed, choose a maximizer with the fewest positive coordinates. With all
+coordinates but two fixed, its dependence on the remaining $u,v$ is
+$f(u,v)=A+B(u+v)+Cuv$. Put $m=u+v$. Direct substitution gives
+\[
+ m^2 f(u,v)=4uv f(m/2,m/2)+(u-v)^2 f(0,m).
+\]
+If $u,v$ are positive and unequal, both coefficients on the right are
+positive and sum to $m^2$. Both displayed configurations are feasible, so
+both attain the maximum. The second has smaller support, a contradiction.
+Compactness gives existence of a maximizer, and the argument applied to
+$-f$ gives the minimum. The zero-mass slice consists only of the origin.
+
+Each $e_j$ is symmetric and affine in each individual variable. Since $D(s)$
+is constant on the slice, it suffices to bound $Q_d-D(s)$ at points having
+$r$ coordinates equal to $t=s/r$ and the rest zero. There
+$e_j=\binom rj t^j$. At the origin $Q_d-D(0)=-1$.
+
+\section{A signed representation by positive weights}
+For $1\le r\le d$ and $0\le s\le1$ set
+\[
+ w_q=\binom rq(1-s)(qt)^q(1-qt)^{r-q-1}\ (0\le q<r),
+ \qquad w_r=s^r .
+\]
+Every weight is nonnegative, and $w_0=1-s$. Writing $Q$ for $Q_d$ on this
+ray, we have the polynomial identities
+\begin{equation}\label{eq:weights}
+ \sum_{q=0}^r w_q=1,\qquad \sum_{q=0}^r(-1)^qw_q=Q .
+\end{equation}
+To verify them, regard each $w_q$ as a polynomial in $t$, with $s=rt$.
+For $q\ge1$, it equals
+$\frac{t}{q}\frac{d}{dt}\bigl[\binom rq(qt)^q(1-qt)^{r-q}\bigr]$,
+including $q=r$. For $j\ge1$ the coefficient of $t^j$ in $w_q$ is zero
+if $q>j$, and otherwise equals
+\[
+ (-1)^{j-q}j\binom rj\binom jq q^{j-1}.
+\]
+This also gives the linear term of $w_0=1-rt$. Only $w_0$ has nonzero
+constant term. The unsigned sum of these coefficients vanishes by the
+$j$th finite difference of $q^{j-1}$. In the signed sum they yield
+$(-1)^j\binom rj R_j$, proving both identities.
+
+At $s=1$ all mass is at $q=r$. Thus $Q_k(b_k)=(-1)^k$. Since
+$(R_1,R_2,R_3)=(2,8,72)$, the polynomial
+$U_k=(-1)^k(Q_k-D(e_1))$ agrees with $T_3$ at degree three and satisfies
+$U_k=R_ke_k-U_{k-1}$. At $b_k$ it equals one and $e_k(b_k)=k^{-k}$.
+Consequently the coefficient $R_k$ is exactly the one required by Xu's
+normalization. Induction gives $U_k=T_k$ in any number of variables.
+The Lean development also connects Xu's finite-sum expression from his
+Lemma~4.2 to $R_k$ using the earlier coefficient identity \cite{oeis}.
+
+\section{An inequality for the odd weights}
+Let $O=\sum_{q\ {\rm odd}}w_q$. By \eqref{eq:weights}, $Q=1-2O$,
+$|Q|\le1$, and $O\le1-w_0=s$. For $0\le s\le1/2$, $D(s)\ge0$ gives
+$Q-D(s)\le1$, while
+$Q-D(s)\ge1-2s-D(s)=-1+4s(1-s)\ge-1$.
+For $s\ge1/2$, $D(s)\le0$ gives the lower bound immediately. The upper
+bound is equivalent to
+\begin{equation}\label{eq:odd} O\ge(1-s)(2s-1).\end{equation}
+
+\subsection{Support size at least twelve}
+Assume $r\ge12$. For $1/2\le s\le2/3$ the $q=1$ term suffices:
+\[
+ \frac{w_1}{1-s}=s(1-s/r)^{r-2}\ge s e^{-s}\ge s/2\ge2s-1 .
+\]
+The first bound follows from $\log(1-u)\ge-u/(1-u)$ and $r-2\le r-s$.
+For the second, $e<11/4$ implies $e^{2/3}<2$.
+
+For $2/3\le s<1$, put $a=1-s$ and $J=\{1,3,5,7,9\}$. For $q\in J$ let
+\[
+ n=r-q,\qquad L_q=\frac{(4q/11)^q}{q!},\qquad
+ K_q=\frac{3q}{4}+\frac{q^2}{2(12-q)} .
+\]
+The factorial ratio satisfies
+\[
+ B(n,q)=\frac{(n+q)!}{n!}\frac{n^n}{(n+q)^{n+q}}\ge(4/11)^q .
+\]
+Indeed $B(n,0)=1$, and for $m=n+q$ the ratio of successive terms is
+$(1+1/m)^{-m}\ge e^{-1}>4/11$. Now $0<1-qs/r\le1$. Replacing the
+exponent $n-1$ by $n$ in this factor therefore gives
+\[
+ \frac{w_q}{a}\ge \frac{q^q}{q!}B(n,q)\,
+            (1-a)^q(1+qa/n)^n .
+\]
+For $0\le a\le1/3$, $\log(1-a)\ge-a-3a^2/4$; the derivative of
+$\log(1-a)+a+3a^2/4$ is $a(1-3a)/(2(1-a))\ge0$.
+For $v\ge0$, $\log(1+v)\ge v-v^2/2$ follows by differentiation.
+Adding the two bounds with weights $q,n$ cancels the linear terms in $a$.
+Since $n\ge12-q$, exponentiation and $e^{-z}\ge1-z$ give
+\[
+ \frac{w_q}{a}\ge L_q e^{-K_q a^2}\ge L_q(1-K_q a^2).
+\]
+The five explicit terms yield
+\[
+ C=\sum_{q\in J}L_q=\frac{148798512092}{148550704533}>1,\qquad
+ K=\sum_{q\in J}L_qK_q=\frac{20792819856839}{3713767613325}<6.
+\]
+Therefore $O/a\ge C-Ka^2\ge1-6a^2\ge1-2a=2s-1$. At $s=1$ the
+right side of \eqref{eq:odd} is zero. This completes the estimate for
+unbounded support size.
+
+\subsection{The eleven finite certificates}
+For $1\le r\le11$ write $h_r=Q-D=\sum_{j=0}^N a_js^j$ on the equal
+coordinate ray. Choose $N=\max(2,r)$ except that $N=4$ for $r=3$.
+Its Bernstein coefficients are
+$\beta_i=\sum_{j=0}^i a_j\binom ij/\binom Nj$. The identity
+$h_r=\sum_i\beta_i\binom Ni s^i(1-s)^{N-i}$ follows by expanding
+$s^j(s+1-s)^{N-j}$. All eleven minima are $-1$. The maxima at even
+$r$ and at $r=1$ are one; the other maxima are listed below.
+\begin{center}
+\begin{tabular}{c r r r r r}
+\toprule
+$r$ & 3 & 5 & 7 & 9 & 11\\
+\midrule
+$\max_i\beta_i$ & $7/9$ & $531/625$ & $80931/117649$ &
+$12296/19683$ & $610118603/1071794405$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Bernstein basis is nonnegative and sums to one on $[0,1]$.
+Thus $|h_r|\le1$ in each case. The attached Lean certificates expand
+both polynomial inequalities exactly. Together with the zero-mass case,
+the large-support estimate and the extremum reduction, this proves
+Theorem~\ref{thm:main}. Equality holds at $b_d$.
+
+\section{Formal scope, attribution and review}
+The independently readable statement is in \texttt{Challenge.lean}.
+The proof module \texttt{Solution.lean} defines the same recurrence and
+proves \texttt{XuSimplex.uniform\_bound}. The additional theorem
+\texttt{XuDefinition.maximum\_one} gives sharpness. The code covers every
+real point of the closed simplex and every natural dimension in the stated
+range. Xu's approximation-theoretic consequences use additional results
+from his paper and are outside these Lean declarations.
+
+The coefficient calculation draws on caa1982's earlier formalization
+\cite{oeis}. Recent related work addresses specified monomials in three
+variables \cite{optim} and a different normalization allowing variation of
+the leading homogeneous form \cite{diag}. Joldes discussed the outstanding
+simplex question in 2025 \cite{talk}. The bibliographic search and its
+limits are recorded with the source. Independent review is pending.
+
+Raphael Valdetaro directed this investigation and requested explicit checks
+of the dimension-uniform estimates and their translation to Lean. OpenAI
+ChatGPT and Codex assisted in mathematical exploration, developing the
+argument, constructing and debugging certificates, and drafting this
+manuscript. Lean and Mathlib provide the machine-checkable proof terms.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{xu} Y. Xu, On polynomials of least deviation from zero in several
+variables, \emph{Experimental Mathematics} \textbf{13} (2004), 103--112.
+\href{https://doi.org/10.1080/10586458.2004.10504525}{doi:10.1080/10586458.2004.10504525}.
+\bibitem{oeis} caa1982, Formal proof for OEIS A210627, open-math-agents,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/23520}{PR 23520} (2026).
+\bibitem{extrema} A. Kova\v{c}ec, S. Kuhlmann and C. Riener,
+A note on extrema of linear combinations of elementary symmetric functions,
+\emph{Linear and Multilinear Algebra} \textbf{60} (2012), 219--224.
+\href{https://arxiv.org/abs/1103.0430}{arXiv:1103.0430}.
+\bibitem{optim} M. Dressler, S. Foucart, M. Joldes, E. de Klerk,
+J.-B. Lasserre and Y. Xu, Optimization-aided construction of multivariate
+Chebyshev polynomials, \href{https://arxiv.org/abs/2405.10438}{arXiv:2405.10438}.
+\bibitem{diag} The same authors, Least multivariate Chebyshev polynomials
+on diagonally determined sets,
+\href{https://doi.org/10.1137/24M1717853}{doi:10.1137/24M1717853}.
+\bibitem{talk} M. Joldes, Optimization-aided construction of multivariate
+Chebyshev polynomials, Nantes, June 25, 2025,
+\href{https://nuscap.gitlabpages.inria.fr/diapos/mjoldes2025.pdf}{conference slides}.
+\end{thebibliography}
+\end{document}

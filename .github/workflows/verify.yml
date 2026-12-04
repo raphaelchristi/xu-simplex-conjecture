@@ -1,0 +1,26 @@
+name: Verify Xu's conjecture
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - run: ./scripts/get-cache.sh
+      - run: ./scripts/verify.sh
+      - name: Enable the comparator sandbox on this disposable runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare the independent statement and replay the proof with external kernels
+        run: ./scripts/verify-comparator.sh
